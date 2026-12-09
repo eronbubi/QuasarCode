@@ -2,8 +2,9 @@
 
 **Find, install and run AI models on your own Windows computer.** QuasarCode by Convergent searches Hugging Face,
 picks the quantization that fits your graphics card, installs it with one click and lets you chat with it, locally.
+Since version 1.1 it also creates pictures and short video clips on your computer.
 
-[**Download QuasarCode for Windows**](https://github.com/eronbubi/QuasarCode/releases/latest/download/QuasarCode-Setup-1.0.0.exe)
+[**Download QuasarCode for Windows**](https://github.com/eronbubi/QuasarCode/releases/latest/download/QuasarCode-Setup-1.1.0.exe)
 
 ## What it does
 
@@ -16,6 +17,11 @@ picks the quantization that fits your graphics card, installs it with one click 
   account or key.
 - **Context window at a glance.** A ring shows how full the model's memory is. When it gets full, QuasarCode compacts
   the conversation by itself; every earlier message stays saved on your computer.
+- **Create pictures and video clips (new in 1.1).** Discover has Chat, Image and Video modes. Models QuasarCode can
+  run are marked *Runs here*; one click downloads every file a model needs and picks the version that fits your
+  graphics card. Supported now: Z-Image Turbo, FLUX.1 schnell and Stable Diffusion XL for pictures, Wan 2.2 TI2V 5B
+  for clips. The Create view has prompt, size, clip length, steps, guidance and seed, a progress bar and a gallery.
+  Results are saved as PNG or WebM in your Pictures folder.
 - **Installed models** with their size, quantization and abilities, and a **hardware page** that explains which
   quantization runs on your GPU.
 - Light and dark theme, with the logo of every model maker.
@@ -23,21 +29,24 @@ picks the quantization that fits your graphics card, installs it with one click 
 ## Requirements
 
 - Windows 10 or 11, 64-bit
-- [Ollama](https://ollama.com/download) installed and running (QuasarCode uses it to run the models)
+- [Ollama](https://ollama.com/download) installed and running (QuasarCode uses it to run chat models)
+- For pictures and clips QuasarCode downloads the open-source [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp)
+  engine once (about 1 GB for NVIDIA cards). Image and video models need 6 to 9 GB of disk space each.
 - An NVIDIA GPU is recommended; models also run on the CPU, only slower
 - Internet access for searching and downloading models; chats run locally
 
 ## Install
 
-1. Download `QuasarCode-Setup-1.0.0.exe` from the [latest release](https://github.com/eronbubi/QuasarCode/releases/latest).
+1. Download `QuasarCode-Setup-1.1.0.exe` from the [latest release](https://github.com/eronbubi/QuasarCode/releases/latest).
 2. Run it and choose the install folder.
 3. The installer is not code-signed yet, so Windows SmartScreen may warn you. Choose *More info*, then *Run anyway*.
    You can compare the file with the SHA-256 checksum in the release notes first.
 
 ## Privacy
 
-Your chats are stored only on your computer. Models run locally through Ollama. QuasarCode talks to the internet only
-to search Hugging Face, download models, load maker logos and, when you turn it on, run a web search.
+Your chats, pictures and clips are stored only on your computer. Models run locally. QuasarCode talks to the internet
+only to search Hugging Face, download models and the image engine, load maker logos and, when you turn it on, run a
+web search.
 
 ## Made by Convergent
 
