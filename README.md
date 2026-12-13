@@ -42,6 +42,32 @@ Since version 1.1 it also creates pictures and short video clips on your compute
 3. The installer is not code-signed yet, so Windows SmartScreen may warn you. Choose *More info*, then *Run anyway*.
    You can compare the file with the SHA-256 checksum in the release notes first.
 
+## QuasarCode Terminal
+
+A coding assistant for the terminal, with models that run on your own computer. It reads and changes the files of the
+folder you start it in and runs commands, and it asks before every change and every command.
+
+Install it in PowerShell (no administrator rights, no Node):
+
+```powershell
+irm https://raw.githubusercontent.com/eronbubi/QuasarCode/main/install.ps1 | iex
+```
+
+It needs [Ollama](https://ollama.com/download). Get a model once, then start it inside a project folder:
+
+```powershell
+quasarcode install qwen3.5:4b
+quasarcode
+```
+
+`/help` lists the commands. Shift+Tab switches between asking, accepting edits and plan mode (read only), Esc stops the
+model, `/undo` takes back file changes. Models need tool support and at least 8K context to work on files;
+`quasarcode models` shows which ones do. Small models make mistakes, so read what you accept.
+
+The program is not code-signed. The [script](install.ps1) checks the SHA-256 of the
+[download](https://github.com/eronbubi/QuasarCode/releases/tag/terminal-v0.1.0) before it installs anything. To remove it,
+delete `%LOCALAPPDATA%\Programs\QuasarCodeTerminal` and take that folder out of your PATH.
+
 ## Privacy
 
 Your chats, pictures and clips are stored only on your computer. Models run locally. QuasarCode talks to the internet
